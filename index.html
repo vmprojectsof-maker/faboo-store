@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faboo Store · AirPods y accesorios Apple en Honduras</title>
+<meta name="description" content="Faboo Store: AirPods, cargadores y baterías MagSafe en Honduras. Envíos a todo el país, pagas al recibir y pides por WhatsApp.">
+<meta name="theme-color" content="#7ab800">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%237ab800'/%3E%3Cpath d='M12 15q8-6.5 16 0' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='13.5' cy='25' r='5' fill='none' stroke='%23fff' stroke-width='3.2'/%3E%3Ccircle cx='26.5' cy='25' r='5' fill='none' stroke='%23fff' stroke-width='3.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="faboo.css">
+</head>
+<body class="is-loading">
+
+<!-- ========== INTRO ========== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__rings"><i></i><i></i><i></i></div>
+  <div class="intro__inner">
+    <div class="fl fl--intro">
+      <div class="fl__word">
+        <span class="fl__ch" style="--k:4">F</span><span class="fl__ch" style="--k:3">a</span><span class="fl__ch" style="--k:2">b</span><span class="fl__eyes"><span class="fl__ch fl__eye" style="--k:1">o</span><span class="fl__ch fl__eye fl__eye--r" style="--k:0">o</span><svg class="fl__arc" viewBox="0 0 100 40" aria-hidden="true"><path d="M6 36 Q50 -8 94 36"/></svg></span><i class="fl__ball"></i>
+      </div>
+      <div class="fl__store"><i></i><span>Store</span><i></i></div>
+    </div>
+    <p class="intro__tag">AirPods y accesorios Apple · Honduras</p>
+  </div>
+  <div class="intro__wipe"></div>
+</div>
+
+<!-- ========== NAV ========== -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="brand" aria-label="Faboo Store, inicio">
+    <span class="fl fl--nav" aria-hidden="true">
+      <span class="fl__word">Fab<span class="fl__eyes"><span class="fl__eye">o</span><span class="fl__eye fl__eye--r">o</span><svg class="fl__arc" viewBox="0 0 100 40"><path d="M6 36 Q50 -8 94 36"/></svg></span></span>
+      <span class="fl__store"><i></i><span>Store</span><i></i></span>
+    </span>
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#destacado">Destacado</a>
+    <a href="#tienda">Tienda</a>
+    <a href="#como-pedir">Cómo pedir</a>
+    <a href="#envios">Envíos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 22h40l-3 31a5 5 0 0 1-5 4.5H20a5 5 0 0 1-5-4.5z"/><path d="M23 27v-8a9 9 0 0 1 18 0v8"/></svg>
+    <span>Carrito</span>
+    <em class="cart-btn__count" id="cartCount">0</em>
+  </button>
+</header>
+
+<main id="inicio">
+
+<!-- ========== PORTADA DE MARCA ========== -->
+<section class="brandhero" id="marca">
+  <div class="desk" id="desk" aria-label="Productos de la tienda. Arrástralos o tócalos para verlos.">
+    <div class="desk__card">
+      <div class="fl fl--card">
+        <span class="fl__word">Fab<span class="fl__eyes"><span class="fl__eye">o</span><span class="fl__eye fl__eye--r">o</span><svg class="fl__arc" viewBox="0 0 100 40" aria-hidden="true"><path d="M6 36 Q50 -8 94 36"/></svg></span></span>
+        <span class="fl__store"><i></i><span>Store</span><i></i></span>
+      </div>
+      <p class="desk__tag">AirPods y accesorios Apple con envío a todo Honduras</p>
+      <a class="btn btn--green" href="#tienda" id="goShop">Ver productos
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <div class="desk__tip" id="deskTip" aria-hidden="true"></div>
+  </div>
+  <p class="desk__hint">Arrastra los productos o tócalos para verlos</p>
+</section>
+
+<!-- contador flotante de la preventa: se ve mientras corre el tiempo, en toda la página -->
+<a class="pill-timer" id="pillTimer" href="#destacado" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg>
+  <span>Envío gratis en preventa</span><b id="pillTime">05:00</b>
+</a>
+
+<!-- ========== DESTACADO ========== -->
+<section class="hero" id="destacado">
+  <div class="hero__light"></div>
+  <!-- Preventa (izquierda) y Promoción (derecha): se llenan desde el panel (app.js → renderPortada) -->
+  <div class="duo" id="duo">
+    <article class="deal deal--pre led reveal" id="dealPre">
+      <div class="deal__top">
+        <p class="eyebrow"><span class="dot"></span> Preventa</p>
+        <span class="deal__stamp">Envío gratis</span>
+      </div>
+      <div class="deal__media" data-pt="pre-media"></div>
+      <h2 class="deal__name" data-pt="pre-name">AirPods Pro 3</h2>
+      <p class="deal__lead" data-pt="pre-texto"></p>
+      <div class="deal__price" data-pt="pre-price"></div>
+      <div class="timer" id="timer" role="timer" aria-live="off">
+        <p class="timer__label" id="timerLabel">Pide en los próximos 5 minutos y el envío es <b>GRATIS</b> a todo Honduras</p>
+        <div class="timer__clock" aria-hidden="true"><span id="tMin">05</span><i>:</i><span id="tSec">00</span></div>
+        <div class="timer__bar"><i id="tBar"></i></div>
+      </div>
+      <div class="deal__actions">
+        <button class="btn btn--green" data-pt="pre-buy">Reservar con envío gratis</button>
+        <button class="btn btn--ghost" data-pt="pre-open">Ver en 3D</button>
+      </div>
+    </article>
+
+    <article class="deal deal--promo led led--slow reveal" id="dealPromo">
+      <div class="deal__top">
+        <p class="eyebrow"><span class="dot"></span> <span data-pt="pro-etiqueta">Promo de la semana</span></p>
+        <span class="deal__off" data-pt="pro-off" hidden></span>
+      </div>
+      <div class="deal__media" data-pt="pro-media"></div>
+      <h2 class="deal__name" data-pt="pro-name">AirPods Max</h2>
+      <p class="deal__lead" data-pt="pro-texto"></p>
+      <div class="deal__price" data-pt="pro-price"></div>
+      <p class="deal__ends" data-pt="pro-hasta" hidden></p>
+      <div class="deal__actions">
+        <button class="btn btn--green" data-pt="pro-buy">Comprar ahora</button>
+        <button class="btn btn--ghost" data-pt="pro-open">Ver en 3D</button>
+      </div>
+    </article>
+  </div>
+  <ul class="hero__perks duo__perks">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg>Envíos a todo Honduras</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.9 0 2.6 5.2 1.4 5.2 4.2 0 1.1-1.1 1.9-2.7 1.9-1.2 0-2.2-.5-2.7-1.3M12 6.5V8M12 16v1.5"/></svg>Paga al recibir</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3.5A8.5 8.5 0 0 0 4.8 16.3L3.5 20.5l4.3-1.2A8.5 8.5 0 1 0 16 3.5z"/></svg>Pedido por WhatsApp</li>
+  </ul>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip__track">
+    <span>Envíos a todo Honduras</span><i></i><span>Paga al recibir</span><i></i><span>AirPods y accesorios Apple</span><i></i><span>Pedidos por WhatsApp</span><i></i><span>Faboo Store</span><i></i>
+    <span>Envíos a todo Honduras</span><i></i><span>Paga al recibir</span><i></i><span>AirPods y accesorios Apple</span><i></i><span>Pedidos por WhatsApp</span><i></i><span>Faboo Store</span><i></i>
+  </div>
+</div>
+
+<!-- ========== TIENDA ========== -->
+<section class="shop" id="tienda">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow eyebrow--dark">Tienda</p>
+        <h2>Todo lo que tu iPhone necesita.</h2>
+      </div>
+      <p class="section-head__sub">Toca cualquier producto para verlo en 3D, ver sus fotos y agregarlo al carrito.</p>
+    </div>
+    <div class="filters" role="tablist" aria-label="Filtrar productos">
+      <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Todo</button>
+      <button class="chip" data-filter="airpods" role="tab" aria-selected="false">AirPods</button>
+      <button class="chip" data-filter="cargadores" role="tab" aria-selected="false">Cargadores</button>
+      <button class="chip" data-filter="accesorios" role="tab" aria-selected="false">Accesorios</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ========== CÓMO PEDIR ========== -->
+<section class="how" id="como-pedir">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Cómo pedir</p>
+        <h2>Tu pedido llega directo a nuestro WhatsApp.</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li class="led led--slow reveal"><span>Paso 1</span><h3>Agrega al carrito</h3><p>Elige tus productos y la cantidad que quieres.</p></li>
+      <li class="led led--slow reveal"><span>Paso 2</span><h3>Completa tus datos</h3><p>Nombre, teléfono y a dónde lo enviamos. Mientras escribes ves el mensaje tal como nos va a llegar.</p></li>
+      <li class="led led--slow reveal"><span>Paso 3</span><h3>Envía por WhatsApp</h3><p>Se abre WhatsApp con el pedido listo. Te confirmamos disponibilidad, envío y entrega.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== ENVÍOS ========== -->
+<section class="ship" id="envios">
+  <div class="wrap">
+    <header class="ship__head reveal">
+      <h2 class="ship__title">Envíos</h2>
+      <p class="ship__tag"><i></i>Rápidos · Seguros · A todo Honduras<i></i></p>
+    </header>
+
+    <div class="ship__cards">
+      <article class="ship-card led reveal">
+        <div class="ride ride--moto" aria-hidden="true">
+          <span class="ride__streaks"></span>
+          <svg class="veh" viewBox="0 0 220 130">
+            <defs><radialGradient id="beamM" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+            <path class="beam" d="M170 54 L240 30 L240 90 Z" fill="url(#beamM)"/>
+            <rect class="b-fill" x="14" y="26" width="54" height="42" rx="7"/>
+            <path class="b-logo" d="M30 46 Q41 34 52 46 M41 61 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/>
+            <path class="b-line" d="M20 68 H76"/>
+            <path class="b-line" d="M50 100 L98 88 M168 100 L154 46 M30 84 Q48 70 76 72" style="stroke-width:3"/>
+            <rect class="b-fill" x="90" y="76" width="34" height="20" rx="4"/>
+            <path class="b-fill" d="M92 72 Q96 56 120 54 L146 50 Q156 48 160 58 L156 70 Q132 82 100 80 Z"/>
+            <path class="b-fill" d="M66 64 H108 Q113 64 110 71 H70 Q64 70 66 64 Z"/>
+            <path class="b-line" d="M154 46 L148 34 M141 33 H156" style="stroke-width:2.4"/>
+            <path class="b-fill" d="M112 34 Q126 30 132 40 L148 36 L150 42 L134 48 L126 64 L138 84 L131 88 L116 70 L102 66 Q100 46 112 34 Z"/>
+            <circle class="b-fill" cx="120" cy="22" r="11"/>
+            <path class="b-line" d="M122 19 H131" style="stroke-width:2.4"/>
+            <circle class="lamp" cx="164" cy="56" r="4"/>
+            <g class="wheel" transform="translate(50 100)"><circle r="22" class="tire"/><g class="spokes"><path d="M0 -14V14M-14 0H14M-10 -10L10 10M-10 10L10 -10"/></g><circle r="5" class="hub"/></g>
+            <g class="wheel" transform="translate(170 100)"><circle r="22" class="tire"/><g class="spokes"><path d="M0 -14V14M-14 0H14M-10 -10L10 10M-10 10L10 -10"/></g><circle r="5" class="hub"/></g>
+          </svg>
+          <span class="ride__road"></span>
+        </div>
+        <p class="ship-card__k">Tegucigalpa</p>
+        <p class="ship-card__d">Envío a domicilio en moto</p>
+        <strong>L 90</strong>
+      </article>
+
+      <article class="ship-card led reveal">
+        <div class="ride ride--van" aria-hidden="true">
+          <span class="ride__streaks"></span>
+          <svg class="veh" viewBox="0 0 260 130">
+            <defs><radialGradient id="beamV" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+            <path class="beam" d="M236 78 L290 56 L290 104 Z" fill="url(#beamV)"/>
+            <path class="b-fill" d="M12 98 V30 Q12 20 22 20 H168 Q178 20 186 28 L214 58 Q230 60 236 70 L240 82 V96 Q240 100 236 100 H12 Z"/>
+            <path class="b-win" d="M172 30 H180 L206 58 H172 Z"/>
+            <path class="b-line" d="M164 22 V98 M12 40 H160"/>
+            <path class="b-logo" d="M28 60 Q38 50 48 60 M38 72 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0"/>
+            <text class="b-text" x="56" y="74">Faboo Store</text>
+            <rect class="lamp" x="232" y="74" width="7" height="6" rx="2"/>
+            <g class="wheel" transform="translate(58 100)"><circle r="18" class="tire"/><g class="spokes"><path d="M0 -11V11M-11 0H11M-8 -8L8 8M-8 8L8 -8"/></g><circle r="4" class="hub"/></g>
+            <g class="wheel" transform="translate(198 100)"><circle r="18" class="tire"/><g class="spokes"><path d="M0 -11V11M-11 0H11M-8 -8L8 8M-8 8L8 -8"/></g><circle r="4" class="hub"/></g>
+          </svg>
+          <span class="ride__road"></span>
+        </div>
+        <p class="ship-card__k">Nivel nacional</p>
+        <p class="ship-card__d">Envíos a todo Honduras</p>
+        <strong>L 150</strong>
+      </article>
+
+      <article class="ship-card ship-card--safe led reveal">
+        <div class="ride ride--box" aria-hidden="true">
+          <svg class="veh" viewBox="0 0 160 130">
+            <path class="b-fill" d="M30 50 L80 28 L130 50 V100 L80 122 L30 100 Z"/>
+            <path class="b-line" d="M30 50 L80 72 L130 50 M80 72 V122 M55 39 L105 61"/>
+            <g class="shield"><path d="M112 70 l22 8 v14 c0 14 -10 22 -22 26 c-12 -4 -22 -12 -22 -26 v-14z"/><path class="tick" d="M102 92 l7 7 l13 -14"/></g>
+          </svg>
+        </div>
+        <p class="ship-card__k">Entrega segura</p>
+        <p class="ship-card__d">Tu pedido hasta la puerta de tu casa. Pagas al recibir.</p>
+      </article>
+    </div>
+
+    <ul class="ship__perks reveal">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg>Envíos a todo el país</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Empaque seguro</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Seguimiento por WhatsApp</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section class="contact" id="contacto">
+  <div class="wrap contact__grid">
+    <div class="reveal">
+      <p class="eyebrow">Contacto</p>
+      <h2>Escríbenos cuando quieras.</h2>
+      <ul class="contact__list">
+        <li><span>WhatsApp</span><a href="https://wa.me/50493556295" target="_blank" rel="noopener">+504 9355-6295</a></li>
+        <li><span>Correo</span><a href="mailto:fabooshop14@gmail.com">fabooshop14@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/faboo.hn/" target="_blank" rel="noopener">@faboo.hn</a></li>
+        <li><span>Facebook</span><a href="https://www.facebook.com/people/Faboo/61597206158080/" target="_blank" rel="noopener">Faboo</a></li>
+        <li><span>Ubicación</span><a href="https://www.google.com/maps/search/?api=1&query=Altos%20de%20Miraflores%20Sur%2C%20Tegucigalpa%2C%20Honduras" target="_blank" rel="noopener">Altos de Miraflores Sur, Tegucigalpa, Francisco Morazán</a></li>
+      </ul>
+      <a class="btn btn--green" href="https://wa.me/50493556295?text=Hola%20Faboo%20Store%2C%20quiero%20informaci%C3%B3n%20de%20un%20producto." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <div class="map led led--slow reveal">
+      <iframe title="Mapa: Altos de Miraflores Sur, Tegucigalpa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Altos%20de%20Miraflores%20Sur%2C%20Tegucigalpa%2C%20Honduras&z=15&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <a href="#inicio" class="brand brand--footer" aria-label="Faboo Store, inicio">
+      <span class="fl fl--nav" aria-hidden="true">
+        <span class="fl__word">Fab<span class="fl__eyes"><span class="fl__eye">o</span><span class="fl__eye fl__eye--r">o</span><svg class="fl__arc" viewBox="0 0 100 40"><path d="M6 36 Q50 -8 94 36"/></svg></span></span>
+        <span class="fl__store"><i></i><span>Store</span><i></i></span>
+      </span>
+    </a>
+    <p>© <span id="year"></span> Faboo Store · Tegucigalpa, Honduras</p>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a class="wa-float" href="https://wa.me/50493556295" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg>
+</a>
+
+<!-- ========== MODAL PRODUCTO ========== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel">
+    <button class="icon-btn modal__close" data-close aria-label="Cerrar">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal__viewer">
+      <div class="viewer" id="viewer"></div>
+      <div class="viewer__tabs" id="viewerTabs"></div>
+      <p class="drag-hint drag-hint--dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg> Arrastra para girar</p>
+    </div>
+    <div class="modal__info">
+      <p class="eyebrow eyebrow--dark" id="mCat"></p>
+      <h3 id="mTitle"></h3>
+      <p class="modal__sub" id="mSub"></p>
+      <div class="modal__price" id="mPrice"></div>
+      <ul class="feat" id="mFeat"></ul>
+      <div class="modal__buy">
+        <div class="qty" aria-label="Cantidad">
+          <button data-mq="-1" aria-label="Restar">−</button>
+          <output id="mQty">1</output>
+          <button data-mq="1" aria-label="Sumar">+</button>
+        </div>
+        <button class="btn btn--green btn--grow" id="mAdd">Agregar al carrito</button>
+      </div>
+      <div class="photos" id="mPhotos"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CARRITO ========== -->
+<aside class="drawer" id="drawer" aria-label="Carrito" hidden>
+  <div class="drawer__backdrop" data-dclose></div>
+  <div class="drawer__panel">
+    <header class="drawer__head">
+      <div>
+        <p class="eyebrow eyebrow--dark" id="dStep">Paso 1 de 2</p>
+        <h3 id="dTitle">Tu carrito</h3>
+      </div>
+      <button class="icon-btn" data-dclose aria-label="Cerrar carrito"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+
+    <div class="drawer__body" id="stepCart">
+      <ul class="lines" id="lines"></ul>
+      <div class="empty" id="empty">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 22h40l-3 31a5 5 0 0 1-5 4.5H20a5 5 0 0 1-5-4.5z"/><path d="M23 27v-8a9 9 0 0 1 18 0v8"/></svg>
+        <p>Tu carrito está vacío.</p>
+        <button class="btn btn--green" data-dclose data-goto="#tienda">Ver la tienda</button>
+      </div>
+    </div>
+
+    <form class="drawer__body checkout" id="stepForm" hidden novalidate>
+      <div class="field"><label for="fName">Nombre completo</label><input id="fName" name="name" autocomplete="name" required placeholder="Tu nombre"></div>
+      <div class="field"><label for="fPhone">Teléfono</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required placeholder="9999-9999"></div>
+      <fieldset class="field">
+        <legend>Entrega</legend>
+        <div class="seg">
+          <label><input type="radio" name="zone" value="tgu" checked><span>Tegucigalpa<small>L 90</small></span></label>
+          <label><input type="radio" name="zone" value="nac"><span>Resto del país<small>L 150</small></span></label>
+        </div>
+      </fieldset>
+      <div class="field" id="cityField" hidden><label for="fCity">Ciudad / departamento</label><input id="fCity" name="city" placeholder="Ej. San Pedro Sula, Cortés"></div>
+      <div class="field"><label for="fAddr">Dirección o punto de referencia</label><textarea id="fAddr" name="addr" rows="2" required placeholder="Colonia, calle, referencia"></textarea></div>
+      <div class="field"><label for="fNotes">Notas <span class="opt">(opcional)</span></label><textarea id="fNotes" name="notes" rows="2" placeholder="Horario de entrega, color, preguntas…"></textarea></div>
+
+      <div class="preview">
+        <p class="preview__label">Así se enviará tu mensaje</p>
+        <div class="bubble"><pre id="msgPreview"></pre><span class="bubble__meta">WhatsApp · +504 9355-6295</span></div>
+      </div>
+    </form>
+
+    <footer class="drawer__foot" id="dFoot">
+      <div class="totals" id="totals"></div>
+      <button class="btn btn--green btn--block" id="toForm">Continuar pedido</button>
+      <div class="foot-row" id="formActions" hidden>
+        <button class="btn btn--outline" id="backCart" type="button">Atrás</button>
+        <button class="btn btn--wa btn--grow" id="sendWa" type="button">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg>
+          Enviar pedido por WhatsApp
+        </button>
+      </div>
+      <p class="foot-note">Sin pago en línea. Pagas al recibir. Confirmamos disponibilidad y entrega por WhatsApp.</p>
+    </footer>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="catalogo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
